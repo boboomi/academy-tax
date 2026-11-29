@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맞벌이 부부 자녀 공제·학원비 결제 비교 계산기 (2026년 귀속)</title>
+<meta name="description" content="자녀 기본공제를 누가 받을지, 앞으로 학원비를 누가 결제할지 비교하는 2026년 귀속 연말정산 간편 계산기">
+<style>
+:root{
+  --bg:#FAF7F2; --card:#FFFFFF; --ink:#26231F; --sub:#6B655C; --line:#E8E1D6;
+  --green:#2E7D5B; --green-bg:#E7F4EC; --pink:#F7DDE4; --pink-ink:#9B3550;
+  --yellow:#FFF2BF; --blue-bg:#E8F0FB; --blue:#2D5DA8; --red:#C2362F; --red-bg:#FCE9E7;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.55;word-break:keep-all}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+header .badge{display:inline-block;background:var(--red-bg);color:var(--red);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+h1{font-size:23px;line-height:1.35;margin:10px 0 6px;letter-spacing:-.02em}
+.lead{color:var(--sub);margin:0 0 14px;font-size:15px}
+.privacy{background:var(--green-bg);color:#1E5A40;border-radius:12px;padding:10px 12px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.label{display:inline-block;background:var(--pink);color:var(--pink-ink);font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.tab{appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 10px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.tab b{display:block;font-size:15px}
+.tab span{font-size:12.5px;color:var(--sub)}
+.tab[aria-pressed="true"]{border-color:var(--green);background:var(--green-bg)}
+.field{margin:12px 0}
+.field > label, .field > .flabel{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.inrow{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.inrow:focus-within{border-color:var(--green)}
+.inrow input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;padding:12px 12px;background:transparent;color:var(--ink)}
+.inrow .unit{padding:0 12px;color:var(--sub);font-size:15px;white-space:nowrap}
+.inrow.bad{border-color:var(--red);background:var(--red-bg)}
+.err{color:var(--red);font-size:13px;margin-top:4px;display:none}
+.err.on{display:block}
+.hint{font-size:13px;color:var(--sub);margin-top:4px}
+details.help{margin-top:6px;font-size:13.5px;color:var(--sub)}
+details.help summary{cursor:pointer;color:var(--blue);font-weight:600;list-style:none}
+details.help summary::-webkit-details-marker{display:none}
+details.help summary::before{content:"ⓘ ";}
+details.help > div{background:var(--blue-bg);border-radius:10px;padding:10px 12px;margin-top:6px;color:#29405F}
+select{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--green);background:var(--green-bg);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:380px){.two{grid-template-columns:1fr}}
+.kid{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.kid h3{margin:0 0 4px;font-size:16px}
+.note{border-radius:10px;padding:9px 11px;font-size:13.5px;margin-top:8px}
+.note.ok{background:var(--green-bg);color:#1E5A40}
+.note.warn{background:var(--yellow);color:#5E4A00}
+.note.stop{background:var(--red-bg);color:#8A231D}
+.chip{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:13px;color:var(--sub);cursor:pointer;margin-top:6px}
+.btnrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.hero{border-radius:var(--radius);padding:18px 16px;margin-top:14px;background:#fff;border:2px solid var(--green)}
+.hero.neutral{border-color:var(--line)}
+.hero.warn{border-color:#E5C04A}
+.hero .tag{font-size:12.5px;font-weight:700;color:var(--sub)}
+.hero .big{font-size:20px;font-weight:800;line-height:1.4;margin:6px 0;letter-spacing:-.02em}
+.hero .diff{font-size:16px}
+.hero .diff b{color:var(--green);font-size:20px}
+.hero .sub{font-size:13.5px;color:var(--sub);margin-top:6px}
+.sc{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.sc.best{border-color:var(--green);background:#FBFEFC}
+.sc .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sc .name{font-weight:800;font-size:15.5px}
+.sc .tot{font-weight:800;color:var(--green);white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--green);color:#fff;margin-left:4px;vertical-align:middle}
+.pill.gray{background:#9A938A}
+table.mini{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+table.mini th,table.mini td{padding:6px 4px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+table.mini th:first-child,table.mini td:first-child{text-align:left;white-space:normal}
+table.mini thead th{color:var(--sub);font-weight:600;border-top:0}
+.kidline{font-size:13px;color:var(--sub);margin-top:6px;line-height:1.5}
+.kidline b{color:var(--ink)}
+.small{font-size:13px;color:var(--sub)}
+ul.tight{margin:6px 0 0;padding-left:18px}
+ul.tight li{margin:3px 0}
+ol.steps{margin:6px 0 0;padding-left:20px}
+ol.steps li{margin:6px 0}
+.hidden{display:none !important}
+footer{margin-top:22px;font-size:12.5px;color:var(--sub)}
+footer a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">2026년 귀속 · 2026년 지출분 기준</span>
+  <h1>👨‍👩‍👧 맞벌이 부부, 아이 학원비 누가 결제하세요?</h1>
+  <p class="lead">자녀 기본공제를 누가 받을지, 앞으로 학원비를 누가 결제할지 소득세 차이로 비교해 봐요.</p>
+  <div class="privacy">🔒 입력한 숫자는 이 화면 안에서만 계산돼요. 이 계산기 코드는 입력값을 외부로 보내거나 저장하지 않아요. (새로고침하면 사라져요)</div>
+</header>
+
+<div class="tabs" role="group" aria-label="계산 방식">
+  <button class="tab" id="tabA" aria-pressed="true" type="button"><b>A. 연봉으로 간단히</b><span>총급여만 넣고 간편 추정</span></button>
+  <button class="tab" id="tabB" aria-pressed="false" type="button"><b>B. 과세표준으로 자세히</b><span>홈택스 미리보기 숫자 입력</span></button>
+</div>
+
+<section class="card">
+  <h2><span class="label">1</span> 부부의 총급여</h2>
+  <div class="two">
+    <div class="field">
+      <label for="gMe">나의 연간 총급여</label>
+      <div class="inrow"><input id="gMe" inputmode="decimal" autocomplete="off" placeholder="예: 6500"><span class="unit">만원</span></div>
+      <div class="err" id="gMe_err"></div>
+    </div>
+    <div class="field">
+      <label for="gSp">배우자의 연간 총급여</label>
+      <div class="inrow"><input id="gSp" inputmode="decimal" autocomplete="off" placeholder="예: 4800"><span class="unit">만원</span></div>
+      <div class="err" id="gSp_err"></div>
+    </div>
+  </div>
+  <div class="hint">세전 급여 중 비과세(식대 등)를 뺀 금액이에요. 2026년 1~12월 예상치로 넣어 주세요.</div>
+  <details class="help"><summary>어디서 확인하나요?</summary><div>회사 급여명세서의 연간 누계(과세 대상분), 또는 홈택스 연말정산 미리보기의 ‘총급여’ 칸에서 볼 수 있어요. 작년 원천징수영수증의 ‘총급여(⑯)’에 올해 인상분을 더해 어림해도 돼요.</div></details>
+
+  <div id="simpleExtra">
+    <details class="help"><summary>간편 추정을 조금 더 정확하게 (선택)</summary><div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink)"><input type="checkbox" id="useIns" checked style="width:20px;height:20px;margin-top:2px"> 4대보험(국민연금·건강·장기요양·고용) 근로자 부담분을 총급여 기준으로 추정해 소득공제에 반영</label>
+      <div class="two" style="margin-top:8px">
+        <div class="field"><label for="oiMe">나: 기타 소득공제</label><div class="inrow"><input id="oiMe" inputmode="decimal" placeholder="0"><span class="unit">만원</span></div><div class="err" id="oiMe_err"></div></div>
+        <div class="field"><label for="oiSp">배우자: 기타 소득공제</label><div class="inrow"><input id="oiSp" inputmode="decimal" placeholder="0"><span class="unit">만원</span></div><div class="err" id="oiSp_err"></div></div>
+        <div class="field"><label for="ocMe">나: 기타 세액공제</label><div class="inrow"><input id="ocMe" inputmode="decimal" placeholder="0"><span class="unit">만원</span></div><div class="err" id="ocMe_err"></div></div>
+        <div class="field"><label for="ocSp">배우자: 기타 세액공제</label><div class="inrow"><input id="ocSp" inputmode="decimal" placeholder="0"><span class="unit">만원</span></div><div class="err" id="ocSp_err"></div></div>
+      </div>
+      기타 소득공제 = 카드·주택자금·주택청약 등 / 기타 세액공제 = 연금저축·보험료·의료비·월세·기부금 등. 모르면 0으로 두세요. 이 아이의 교육비·자녀 공제는 여기에 넣지 마세요.
+    </div></details>
+  </div>
+</section>
+
+<section class="card hidden" id="detailCard">
+  <h2><span class="label">1-2</span> 홈택스 미리보기 숫자 (자세히)</h2>
+  <p class="small" style="margin:0">숫자는 홈택스에 나온 그대로 <b>원 단위</b>로 넣어 주세요. 과세표준을 비워 둔 사람은 간편 추정으로 계산해요.</p>
+  <div id="detailMe"></div>
+  <div id="detailSp"></div>
+  <details class="help"><summary>어디서 확인하나요?</summary><div>홈택스 → 장려금·연말정산·전자기부금 → 편리한 연말정산 → 연말정산 미리보기(이용 기간·메뉴명은 홈택스 공지로 확인해 주세요). 예상세액 결과 화면에서 ‘과세표준’, ‘결정세액(소득세)’, ‘기납부세액’, 세액공제 항목의 ‘교육비’·‘자녀’ 금액을 확인하세요. 전년도에서 불러온 교육비는 올해 예상액으로 꼭 고쳐 넣은 뒤 숫자를 옮겨 주세요.</div></details>
+</section>
+
+<section class="card">
+  <h2><span class="label">2</span> 자녀와 교육비</h2>
+  <div class="flabel" style="font-weight:700;margin-bottom:6px">자녀 수 (이 계산에 넣을 자녀)</div>
+  <div class="seg" id="kidCount" role="group" aria-label="자녀 수">
+    <button type="button" data-n="1" aria-pressed="true">1명</button>
+    <button type="button" data-n="2" aria-pressed="false">2명</button>
+    <button type="button" data-n="3" aria-pressed="false">3명</button>
+  </div>
+  <div class="hint">교육비 칸에는 학원비뿐 아니라 유치원·어린이집 비용, 학교 방과후·급식비처럼 <b>그 아이에게 쓴 다른 공제 대상 교육비도 함께</b> 넣어 주세요. 한도 300만원을 함께 쓰거든요.</div>
+  <div id="kids"></div>
+</section>
+
+<div class="btnrow">
+  <button class="btn" type="button" id="btnExample">🧪 가상 예시로 채워보기</button>
+  <button class="btn" type="button" id="btnReset">↺ 모두 지우기</button>
+</div>
+
+<section id="result" aria-live="polite"></section>
+
+<section class="card">
+  <h2>📋 계산 가정과 제외 항목</h2>
+  <ul class="tight small" id="assumptions">
+    <li><b>기본공제·교육비 중심 비교</b>예요. 가족 전체의 최적 절세 결과가 아니에요.</li>
+    <li>반영: 자녀 기본공제 150만원(소득공제), 교육비 세액공제 15%(자녀 1명당 연 300만원 한도), 자녀세액공제(2026년 귀속은 2016년 이전 출생 자녀만, 2017년생 제외), 2026년 출생·입양 세액공제(입력 순서가 아니라 출생연도 순으로 첫째·둘째 판단), 누진세율 재계산, 근로소득세액공제 변화, 공제할 세금이 부족한 경우.</li>
+    <li>미반영: 신용카드 공제 한도의 자녀 수 연동, 의료비(총급여 3% 문턱)·보험료·기부금 등 기본공제자를 따라가는 항목, 6세 이하 의료비, 표준세액공제(13만원) 선택, 감면, 다른 소득(사업·금융 등).</li>
+    <li>A 모드: 총급여에서 근로소득공제·본인 기본공제 150만원과 (선택 시) 4대보험 근로자 부담분 추정치(국민연금 4.75%, 월 기준소득 상한 약 637만원 가정, 건강 3.595%, 장기요양 건강보험료의 13.14%, 고용 0.9%)를 빼서 과세표준을 어림해요. 배우자 공제·부양가족·주택자금·카드공제 등은 ‘기타 소득공제’에 넣지 않으면 0으로 봐요.</li>
+    <li>B 모드: 입력한 과세표준에서 이미 반영된 자녀 기본공제를 되돌린 뒤 시나리오마다 다시 빼서 누진세액을 재계산해요. 결정세액을 넣으면 ‘이미 반영된 교육비·자녀 세액공제’를 빼고 나머지 세액공제 규모를 역산해 중복 차감을 막아요.</li>
+    <li>모든 비교는 <b>소득세(결정세액)</b> 기준이에요. 지방소득세(소득세의 10%)를 포함한 수치는 따로 표시해요.</li>
+    <li>‘세금 감소’는 내야 할 소득세가 줄어드는 금액이에요. <b>환급액이 아니에요.</b> 환급·추가납부는 미리 낸 세금(기납부세액)과 비교해야 알 수 있어요.</li>
+    <li>자녀가 기본공제 요건(나이 20세 이하·소득금액 100만원 이하 등)을 충족하고, 입력한 교육비가 모두 공제 요건을 갖췄다고 가정해요.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>🏠 홈택스에서 최종 비교하는 방법</h2>
+  <ol class="steps small">
+    <li>부부가 <b>각자</b> 홈택스 연말정산 미리보기에 들어가요.</li>
+    <li>전년도에서 불러온 부양가족·교육비를 <b>올해 예상액으로 수정</b>해요. 1~9월 자료는 카드 사용액이라 교육비가 자동으로 다 들어온 게 아니에요.</li>
+    <li>시나리오 ①: 아이 기본공제를 나에게 두고(교육비는 내가 낸 금액만) 예상 결정세액을 적어요. 배우자는 아이 없이 계산해요.</li>
+    <li>시나리오 ②: 아이 기본공제를 배우자에게 옮기고(교육비는 배우자가 낸 금액만) 똑같이 계산해요.</li>
+    <li><b>부부 결정세액 합계</b>가 더 작은 쪽이 유리해요. 같은 아이를 부부가 동시에 공제하면 안 돼요.</li>
+    <li>교육비 0원으로 한 번, 실제 교육비로 한 번 계산하면 교육비 공제가 실제로 얼마나 효과가 있는지 보여요.</li>
+  </ol>
+</section>
+
+<footer>
+  ⚠️ 이 계산기는 이해를 돕기 위한 참고용 추정이며 세무 상담을 대신하지 않아요. 확정 세액은 회사 연말정산 결과로 정해져요. 공제 요건은 국세상담센터(☎126)나 회사 담당자에게 확인해 주세요.<br>
+  기준: 소득세법(법률 제21221호·제21548호), 소득세법 시행령 제118조의6(2026.2.27 개정), 국세청 안내. 확인일 2026.11.29.<br>
+  만든 사람: 보부미 · 무단 재편집·재배포 금지
+</footer>
+</div>
+
+<script>
+/* 2026년 귀속 자녀 기본공제·교육비 세액공제 비교 — 계산 엔진 (브라우저/Node 공용)
+ * 입력값은 이 코드 안에서만 계산되며 외부로 보내거나 저장하지 않습니다. */
+(function (root) {
+  'use strict';
+
+  var EDU_LIMIT = 3000000;          // 자녀 1명당 연 300만원
+  var EDU_RATE = 0.15;              // 교육비 세액공제율 15%
+  var BASIC_DED = 1500000;          // 기본공제 1명당 150만원
+  var YEAR = 2026;
+
+  // 종합소득세율 (소득세법 제55조, 2023년 귀속부터)
+  var BRACKETS = [
+    [14000000, 0.06], [50000000, 0.15], [88000000, 0.24], [150000000, 0.35],
+    [300000000, 0.38], [500000000, 0.40], [1000000000, 0.42], [Infinity, 0.45]
+  ];
+
+  function progressiveTax(base) {
+    base = Math.max(0, base);
+    var tax = 0, prev = 0;
+    for (var i = 0; i < BRACKETS.length; i++) {
+      var top = BRACKETS[i][0], r = BRACKETS[i][1];
+      if (base > prev) tax += (Math.min(base, top) - prev) * r;
+      prev = top;
+    }
+    return tax;
+  }
+
+  function marginalRate(base) {
+    base = Math.max(0, base);
+    for (var i = 0; i < BRACKETS.length; i++) if (base <= BRACKETS[i][0]) return BRACKETS[i][1];
+    return 0.45;
+  }
+
+  // 근로소득공제 (소득세법 제47조, 한도 2,000만원)
+  function earnedIncomeDeduction(g) {
+    var d;
+    if (g <= 5e6) d = g * 0.7;
+    else if (g <= 15e6) d = 3.5e6 + (g - 5e6) * 0.4;
+    else if (g <= 45e6) d = 7.5e6 + (g - 15e6) * 0.15;
+    else if (g <= 1e8) d = 12e6 + (g - 45e6) * 0.05;
+    else d = 14.75e6 + (g - 1e8) * 0.02;
+    return Math.min(d, 20e6);
+  }
+
+  // 근로소득세액공제 (소득세법 제59조)
+  function earnedTaxCreditLimit(g) {
+    if (g <= 33e6) return 740000;
+    if (g <= 70e6) return Math.max(740000 - (g - 33e6) * 0.008, 660000);
+    if (g <= 120e6) return Math.max(660000 - (g - 70e6) / 2, 500000);
+    return Math.max(500000 - (g - 120e6) / 2, 200000);
+  }
+  function earnedTaxCredit(calcTax, g) {
+    if (g <= 0 || calcTax <= 0) return 0;
+    var c = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.3;
+    return Math.min(c, earnedTaxCreditLimit(g));
+  }
+
+  // 자녀세액공제 (2026년 귀속: 9세 이상, 2017년생 제외 → 2006~2016년생)
+  function childCreditEligible(birthYear) {
+    return birthYear >= YEAR - 20 && birthYear <= 2016;
+  }
+  function childCreditAmount(n) {
+    if (n <= 0) return 0;
+    if (n === 1) return 250000;
+    if (n === 2) return 550000;
+    return 550000 + 400000 * (n - 2);
+  }
+  function birthCreditByOrder(order) { // 1=첫째
+    if (order === 1) return 300000;
+    if (order === 2) return 500000;
+    return 700000;
+  }
+
+  // 4대보험 근로자 부담분 추정 (간편 모드 가정)
+  var PENSION_RATE = 0.0475, PENSION_CAP_MONTH = 6370000;
+  var HEALTH_RATE = 0.03595, LTC_OF_HEALTH = 0.1314, EMP_RATE = 0.009;
+  function estimatedInsurance(g) {
+    var pension = PENSION_RATE * Math.min(g, PENSION_CAP_MONTH * 12);
+    var health = HEALTH_RATE * g;
+    return pension + health + health * LTC_OF_HEALTH + EMP_RATE * g;
+  }
+
+  /* 부모 1명의 '자녀를 하나도 반영하지 않은' 기준 상태를 만든다.
+   * p: {gross, mode:'simple'|'detail', useInsurance, otherIncomeDed, otherCredit,
+   *     taxBase, kidsInBase, decidedTax, includedKidCredits} (원 단위) */
+  function baseline(p, mode) {
+    var out = { gross: p.gross, notes: [], unknownOther: false };
+    if (mode === 'detail' && p.taxBase !== null && p.taxBase !== undefined) {
+      out.base = p.taxBase + BASIC_DED * (p.kidsInBase || 0);
+      out.source = 'detail';
+      var calcIn = progressiveTax(p.taxBase);
+      var ecIn = earnedTaxCredit(calcIn, p.gross);
+      if (p.decidedTax !== null && p.decidedTax !== undefined) {
+        var implied = calcIn - ecIn - (p.includedKidCredits || 0) - p.decidedTax;
+        if (p.decidedTax === 0) {
+          out.unknownOther = true;
+          out.notes.push('결정세액이 0원이라 다른 세액공제 규모를 정확히 알 수 없어요. 최소값으로 계산했어요.');
+        }
+        if (implied < -1000) {
+          out.notes.push('입력한 과세표준·결정세액·이미 반영된 공제가 서로 맞지 않아요. 기타 세액공제를 0원으로 두고 계산했어요.');
+          implied = 0;
+        }
+        out.otherCredit = Math.max(0, implied);
+        out.otherFromDecided = true;
+      } else {
+        out.otherCredit = p.otherCredit || 0;
+        out.otherFromDecided = false;
+      }
+    } else {
+      var ded = earnedIncomeDeduction(p.gross) + BASIC_DED +
+        (p.useInsurance ? estimatedInsurance(p.gross) : 0) + (p.otherIncomeDed || 0);
+      out.base = Math.max(0, p.gross - ded);
+      out.source = 'simple';
+      out.otherCredit = p.otherCredit || 0;
+    }
+    return out;
+  }
+
+  // 한 부모의 소득세(결정세액) 계산
+  function taxFor(b, kidsBasic, kidCredit, eduAmount) {
+    if (b.gross <= 0 && b.source === 'simple') {
+      return { taxBase: 0, calc: 0, earned: 0, kid: 0, edu: 0, eduUsed: 0, other: 0, decided: 0, lostCredit: kidCredit + eduAmount * EDU_RATE };
+    }
+    var ts = Math.max(0, b.base - BASIC_DED * kidsBasic);
+    var calc = progressiveTax(ts);
+    var earned = earnedTaxCredit(calc, b.gross);
+    var eduCredit = eduAmount * EDU_RATE;
+    var remain = calc - earned;
+    // 공제 순서는 결과(합계)에 영향 없음. 교육비 공제가 실제로 쓰인 몫을 보기 위해 교육비를 마지막에 둔다.
+    var kidUsed = Math.min(Math.max(remain, 0), kidCredit); remain -= kidUsed;
+    var otherUsed = Math.min(Math.max(remain, 0), b.otherCredit); remain -= otherUsed;
+    var eduUsed = Math.min(Math.max(remain, 0), eduCredit); remain -= eduUsed;
+    var decided = Math.max(0, remain);
+    return {
+      taxBase: ts, calc: calc, earned: earned, kid: kidUsed, edu: eduCredit, eduUsed: eduUsed,
+      other: otherUsed, decided: decided,
+      lostCredit: (kidCredit - kidUsed) + (eduCredit - eduUsed),
+      marginalCross: marginalRate(b.base) !== marginalRate(ts)
+    };
+  }
+
+  /* kids: [{label, birthYear, stage:'pre'|'e1'|'e2'|'e3', paidMe, paidSp, future}] (원)
+   * assign: [0|1,...] 0=나 1=배우자 기본공제
+   * futureMode: 'none' | 'claimant' | 'other' */
+  function scenario(bMe, bSp, kids, assign, futureMode) {
+    var order = kids.map(function (k, i) { return { i: i, y: k.birthYear }; })
+      .sort(function (a, b) { return (a.y - b.y) || (a.i - b.i); });
+    var birthOrder = {};
+    order.forEach(function (o, idx) { birthOrder[o.i] = idx + 1; });
+
+    var per = [
+      { kids: 0, ccCount: 0, birth: 0, edu: 0 },
+      { kids: 0, ccCount: 0, birth: 0, edu: 0 }
+    ];
+    var kidRows = kids.map(function (k, i) {
+      var P = assign[i], O = 1 - P;
+      var paidP = P === 0 ? k.paidMe : k.paidSp;
+      var paidO = P === 0 ? k.paidSp : k.paidMe;
+      var futP = futureMode === 'claimant' ? k.future : 0;
+      var futO = futureMode === 'other' ? k.future : 0;
+      var byClaimant = paidP + futP;
+      var recognized = Math.min(EDU_LIMIT, byClaimant);
+      per[P].kids += 1;
+      if (childCreditEligible(k.birthYear)) per[P].ccCount += 1;
+      if (k.birthYear === YEAR) per[P].birth += birthCreditByOrder(birthOrder[i]);
+      per[P].edu += recognized;
+      return {
+        label: k.label, claimant: P, byClaimant: byClaimant, recognized: recognized,
+        remaining: EDU_LIMIT - recognized, overLimit: Math.max(0, byClaimant - EDU_LIMIT),
+        unrecognized: paidO + futO
+      };
+    });
+
+    var bs = [bMe, bSp];
+    var parents = per.map(function (p, idx) {
+      var b = bs[idx];
+      var kidCredit = childCreditAmount(p.ccCount) + p.birth;
+      var t0 = taxFor(b, 0, 0, 0);
+      var tb = taxFor(b, p.kids, kidCredit, 0);
+      var tf = taxFor(b, p.kids, kidCredit, p.edu);
+      return {
+        kids: p.kids, eduRecognized: p.edu, kidCreditNominal: kidCredit,
+        t0: t0, tb: tb, tf: tf,
+        basicEffect: t0.decided - tb.decided,   // 기본공제(+자녀·출산 세액공제)로 줄어드는 세금
+        eduEffect: tb.decided - tf.decided,     // 교육비 세액공제로 줄어드는 세금
+        decided: tf.decided,
+        eduNominal: p.edu * EDU_RATE
+      };
+    });
+    var total = parents[0].decided + parents[1].decided;
+    var baseTotal = parents[0].t0.decided + parents[1].t0.decided;
+    return {
+      assign: assign.slice(), futureMode: futureMode, kids: kidRows, parents: parents,
+      total: total, reduction: baseTotal - total
+    };
+  }
+
+  function allAssignments(n) {
+    var out = [];
+    for (var m = 0; m < (1 << n); m++) {
+      var a = [];
+      for (var i = 0; i < n; i++) a.push((m >> i) & 1);
+      out.push(a);
+    }
+    return out;
+  }
+
+  function compareAll(input) {
+    var mode = input.mode;
+    var bMe = baseline(input.me, mode);
+    var bSp = baseline(input.sp, mode);
+    var assigns = allAssignments(input.kids.length);
+    var past = assigns.map(function (a) { return scenario(bMe, bSp, input.kids, a, 'none'); });
+    var fut = assigns.map(function (a) { return scenario(bMe, bSp, input.kids, a, 'claimant'); });
+    var futOther = assigns.map(function (a) { return scenario(bMe, bSp, input.kids, a, 'other'); });
+    function rank(list) {
+      return list.map(function (s, i) { return { s: s, i: i }; })
+        .sort(function (x, y) { return (x.s.total - y.s.total) || (x.i - y.i); });
+    }
+    return { bMe: bMe, bSp: bSp, assigns: assigns, past: past, fut: fut, futOther: futOther,
+      pastRank: rank(past), futRank: rank(fut) };
+  }
+
+  var api = {
+    progressiveTax: progressiveTax, marginalRate: marginalRate,
+    earnedIncomeDeduction: earnedIncomeDeduction, earnedTaxCredit: earnedTaxCredit,
+    earnedTaxCreditLimit: earnedTaxCreditLimit, childCreditEligible: childCreditEligible,
+    childCreditAmount: childCreditAmount, estimatedInsurance: estimatedInsurance,
+    baseline: baseline, taxFor: taxFor, scenario: scenario, allAssignments: allAssignments,
+    compareAll: compareAll, EDU_LIMIT: EDU_LIMIT, BASIC_DED: BASIC_DED, YEAR: YEAR,
+    PENSION_CAP_MONTH: PENSION_CAP_MONTH
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.TaxCore = api;
+})(this);
+
+</script>
+<script>
+(function(){
+'use strict';
+var T = window.TaxCore;
+var MAN = 10000;
+var state = { mode:'simple', n:1 };
+var KID_LABELS = ['첫째','둘째','셋째'];
+var $ = function(id){ return document.getElementById(id); };
+
+function fmt(won){ won = Math.round(won); return (won<0?'-':'') + Math.abs(won).toLocaleString('ko-KR') + '원'; }
+function fmtMan(won){ var m = won/MAN; return (Math.round(m*10)/10).toLocaleString('ko-KR') + '만원'; }
+
+// ---- 입력 파싱: 빈칸=null, 잘못된 값=NaN ----
+function parseVal(el){
+  var raw = (el.value||'').replace(/[,\s원만]/g,'');
+  if (raw === '') return null;
+  if (!/^\d+(\.\d+)?$/.test(raw)) return NaN;
+  return parseFloat(raw);
+}
+function readField(id, unit){ // unit: MAN or 1
+  var el = $(id); if (!el) return {v:null, ok:true};
+  var v = parseVal(el);
+  var row = el.closest('.inrow'), err = $(id+'_err');
+  var bad = (typeof v === 'number' && isNaN(v));
+  if (row) row.classList.toggle('bad', bad);
+  if (err){ err.textContent = bad ? '숫자만 입력해 주세요 (쉼표는 괜찮아요).' : ''; err.classList.toggle('on', bad); }
+  if (bad) return {v:null, ok:false};
+  return {v: v===null ? null : v*unit, ok:true};
+}
+
+// ---- 자세히 모드 입력 블록 ----
+function detailBlock(who, title){
+  var p = who;
+  return '<div class="kid"><h3>'+title+'</h3>'+
+    fieldHtml(p+'_tb','예상 과세표준','원','예: 31,000,000','홈택스 미리보기 결과의 ‘과세표준’이에요.')+
+    '<div class="field"><label for="'+p+'_kin">그 과세표준에 이미 들어간 자녀 기본공제</label><select id="'+p+'_kin"></select>'+
+    '<details class="help"><summary>어디서 확인하나요?</summary><div>미리보기 ‘부양가족’ 화면에서 이 계산기에 넣은 아이 중 몇 명이 기본공제로 체크돼 있는지 세어 주세요. 이 아이들 외의 부양가족은 그대로 두면 돼요.</div></details></div>'+
+    fieldHtml(p+'_dt','예상 결정세액 중 소득세 (선택)','원','예: 1,850,000','‘결정세액’의 소득세 칸이에요(지방소득세 제외). 넣으면 다른 세액공제를 역산해 더 정확해져요.')+
+    fieldHtml(p+'_inc','그 결정세액에 이미 반영된 교육비·자녀 세액공제 합계','원','0','세액공제 항목 중 이 아이들의 ‘교육비’ 세액공제액 + ‘자녀’ 세액공제액(출산·입양 포함)을 더해 넣어 주세요. 중복 차감을 막는 용도예요.')+
+    fieldHtml(p+'_paid','기납부세액 중 소득세 (선택)','원','예: 2,400,000','급여에서 매달 떼인 소득세 합계예요. 넣으면 ‘참고용 환급·추가납부’를 보여 드려요.')+
+    '</div>';
+}
+function fieldHtml(id, label, unit, ph, help){
+  return '<div class="field"><label for="'+id+'">'+label+'</label><div class="inrow"><input id="'+id+'" inputmode="decimal" autocomplete="off" placeholder="'+ph+'"><span class="unit">'+unit+'</span></div><div class="err" id="'+id+'_err"></div>'+
+    '<details class="help"><summary>어디서 확인하나요?</summary><div>'+help+'</div></details></div>';
+}
+
+// ---- 자녀 카드 ----
+function yearOptions(sel){
+  var h=''; for (var y=2026; y>=2006; y--) h += '<option value="'+y+'"'+(y===sel?' selected':'')+'>'+y+'년생</option>'; return h;
+}
+function kidHtml(i){
+  var L = KID_LABELS[i];
+  return '<div class="kid" data-i="'+i+'"><h3>'+L+'</h3>'+
+  '<div class="two"><div class="field"><label for="k'+i+'_by">출생연도</label><select id="k'+i+'_by">'+yearOptions(2021-i*2)+'</select></div>'+
+  '<div class="field"><label for="k'+i+'_st">2026년 구분</label><select id="k'+i+'_st"><option value="pre">미취학</option><option value="e1">초등 1학년</option><option value="e2">초등 2학년</option><option value="e3">초등 3학년 이상</option></select></div></div>'+
+  '<div class="field"><div class="flabel">현재 기본공제자</div><div class="seg" id="k'+i+'_cur" role="group"><button type="button" data-v="0" aria-pressed="false">나</button><button type="button" data-v="1" aria-pressed="false">배우자</button><button type="button" data-v="u" aria-pressed="true">아직 미정</button></div></div>'+
+  '<div id="k'+i+'_note"></div>'+
+  '<div class="two">'+
+   '<div class="field"><label for="k'+i+'_pm">내가 실제 낸 공제 대상 교육비</label><div class="inrow"><input id="k'+i+'_pm" inputmode="decimal" placeholder="0"><span class="unit">만원</span></div><div class="err" id="k'+i+'_pm_err"></div></div>'+
+   '<div class="field"><label for="k'+i+'_ps">배우자가 실제 낸 공제 대상 교육비</label><div class="inrow"><input id="k'+i+'_ps" inputmode="decimal" placeholder="0"><span class="unit">만원</span></div><div class="err" id="k'+i+'_ps_err"></div></div>'+
+  '</div>'+
+  '<details class="help"><summary>어디서 확인하나요?</summary><div>2026년 1월~지금까지 이 아이에게 낸 금액을 <b>누구 카드·계좌에서 나갔는지</b> 기준으로 나눠 적어요. 카드사 앱 이용내역, 학원 결제 문자, 교육비 납입증명서로 확인할 수 있어요. 이미 낸 돈은 실제 낸 사람 칸에 그대로 두세요(계산기도 바꾸지 않아요). 학원비 중 공제 대상인 수강료만 넣고 교재비·차량비 등은 학원에 확인해 주세요.</div></details>'+
+  '<div class="field"><label for="k'+i+'_fu">2026년 남은 기간에 낼 예정인 공제 대상 교육비</label><div class="inrow"><input id="k'+i+'_fu" inputmode="decimal" placeholder="0"><span class="unit">만원</span></div><div class="err" id="k'+i+'_fu_err"></div>'+
+  '<button type="button" class="chip" data-ex="k'+i+'_fu">예시값 300만원 넣어보기</button>'+
+  '<div class="hint">기본값은 0원이에요. 예시값은 계산을 보여 주기 위한 숫자일 뿐, 추가 지출을 권하는 게 아니에요. 12월 31일까지 결제하는 금액만 2026년 귀속이에요.</div></div>'+
+  '</div>';
+}
+
+function renderKids(){
+  var box = $('kids'), keep = collectKidRaw();
+  var h=''; for (var i=0;i<state.n;i++) h += kidHtml(i);
+  box.innerHTML = h;
+  keep.forEach(function(k,i){ if (i>=state.n) return; restoreKid(i,k); });
+  wireKids(); renderDetailSelects(); update();
+}
+function collectKidRaw(){
+  var out=[]; for (var i=0;i<3;i++){ var by=$('k'+i+'_by'); if(!by) break;
+    out.push({by:by.value, st:$('k'+i+'_st').value, cur:curOf(i), pm:$('k'+i+'_pm').value, ps:$('k'+i+'_ps').value, fu:$('k'+i+'_fu').value}); }
+  return out;
+}
+function restoreKid(i,k){
+  $('k'+i+'_by').value=k.by; $('k'+i+'_st').value=k.st; setCur(i,k.cur);
+  $('k'+i+'_pm').value=k.pm; $('k'+i+'_ps').value=k.ps; $('k'+i+'_fu').value=k.fu;
+}
+function curOf(i){ var b=document.querySelector('#k'+i+'_cur button[aria-pressed="true"]'); return b?b.getAttribute('data-v'):'u'; }
+function setCur(i,v){ document.querySelectorAll('#k'+i+'_cur button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v')===String(v))); }); }
+function wireKids(){
+  for (var i=0;i<state.n;i++) (function(i){
+    document.querySelectorAll('#k'+i+'_cur button').forEach(function(b){ b.addEventListener('click', function(){ setCur(i,b.getAttribute('data-v')); update(); }); });
+  })(i);
+  document.querySelectorAll('[data-ex]').forEach(function(c){ c.addEventListener('click', function(){ $(c.getAttribute('data-ex')).value='300'; update(); }); });
+}
+function renderDetailSelects(){
+  ['dMe','dSp'].forEach(function(p){ var s=$(p+'_kin'); if(!s) return; var v=s.value||'0'; var h='';
+    for (var k=0;k<=state.n;k++) h+='<option value="'+k+'">'+(k===0?'없음 (0명)':k+'명')+'</option>';
+    s.innerHTML=h; s.value = (+v<=state.n)?v:'0'; });
+}
+
+// ---- 자녀별 안내 ----
+function kidNote(i, by, st){
+  var msgs=[];
+  var under9 = by >= 2018; // 2026.12.31 현재 만 9세 미만
+  if (st==='pre') msgs.push(['ok','미취학: 등록 학원(교과 포함)·요건 맞는 체육시설의 월 단위·주 1회 이상 수강료, 유치원·어린이집 비용이 대상이에요.']);
+  else if (st==='e1'||st==='e2'||(st==='e3'&&under9)) {
+    msgs.push(['warn','초등 저학년(연말 기준 9세 미만 또는 2학년 이하): 학원비는 <b>예능(음악·미술·무용) 학원·체육시설 수강료만</b> 넣어 주세요. 영어·수학 학원비는 대상이 아니에요. 학교 방과후·급식비 등은 함께 넣어요.']);
+    if (st==='e1') msgs.push(['ok','2026년에 입학했다면 입학 전 1~2월에 낸 학원비는 미취학 기준으로 볼 수 있어요(교과 학원 포함). 학원에 납입증명서를 기간별로 요청해 보세요.']);
+  } else msgs.push(['stop','초등 3학년 이상(연말 9세 이상): 학원비는 공제 대상이 아니에요. 학교 방과후·급식비·교과서대 등 학교 교육비만 넣어 주세요.']);
+  if (by===2017) msgs.push(['warn','2017년생은 2026년 귀속 자녀세액공제 대상에서 빠져요(아동수당 연장 대상).']);
+  else if (T.childCreditEligible(by)) msgs.push(['ok','자녀세액공제(9세 이상) 대상이라 기본공제자에게 함께 붙어요.']);
+  if (by===2026) msgs.push(['ok','2026년 출생 자녀는 출산·입양 세액공제가 기본공제자에게 붙어요.']);
+  return msgs.map(function(m){ return '<div class="note '+m[0]+'">'+m[1]+'</div>'; }).join('');
+}
+
+// ---- 계산 ----
+function readAll(){
+  var ok=true, f;
+  function r(id,unit){ var x=readField(id,unit); if(!x.ok) ok=false; return x.v; }
+  var gMe=r('gMe',MAN), gSp=r('gSp',MAN);
+  var useIns=$('useIns').checked;
+  var me={gross:gMe||0, useInsurance:useIns, otherIncomeDed:r('oiMe',MAN)||0, otherCredit:r('ocMe',MAN)||0, taxBase:null, kidsInBase:0, decidedTax:null, includedKidCredits:0};
+  var sp={gross:gSp||0, useInsurance:useIns, otherIncomeDed:r('oiSp',MAN)||0, otherCredit:r('ocSp',MAN)||0, taxBase:null, kidsInBase:0, decidedTax:null, includedKidCredits:0};
+  var paid={me:null, sp:null}, detailMissing=[];
+  if (state.mode==='detail'){
+    [['dMe',me,'me'],['dSp',sp,'sp']].forEach(function(t){
+      var tb=r(t[0]+'_tb',1), dt=r(t[0]+'_dt',1), inc=r(t[0]+'_inc',1), pd=r(t[0]+'_paid',1);
+      if (tb===null) detailMissing.push(t[2]);
+      t[1].taxBase=tb; t[1].kidsInBase=+$(t[0]+'_kin').value||0; t[1].decidedTax=dt; t[1].includedKidCredits=inc||0;
+      if (tb!==null){ t[1].otherIncomeDed=0; t[1].otherCredit=0; }
+      paid[t[2]]=pd;
+    });
+  }
+  var kids=[];
+  for (var i=0;i<state.n;i++){
+    var by=+$('k'+i+'_by').value, st=$('k'+i+'_st').value;
+    $('k'+i+'_note').innerHTML = kidNote(i,by,st);
+    kids.push({label:KID_LABELS[i], birthYear:by, stage:st, paidMe:r('k'+i+'_pm',MAN)||0, paidSp:r('k'+i+'_ps',MAN)||0, future:r('k'+i+'_fu',MAN)||0, cur:curOf(i)});
+  }
+  return {ok:ok, gMe:gMe, gSp:gSp, me:me, sp:sp, kids:kids, paid:paid, detailMissing:detailMissing};
+}
+
+function scName(assign, n){
+  if (n===1) return assign[0]===0 ? '내가 기본공제' : '배우자가 기본공제';
+  if (assign.every(function(a){return a===0;})) return n===2?'내가 둘 다':'내가 모두';
+  if (assign.every(function(a){return a===1;})) return n===2?'배우자가 둘 다':'배우자가 모두';
+  return assign.map(function(a,i){ return KID_LABELS[i]+' '+(a===0?'나':'배우자'); }).join(' / ');
+}
+function sameAssign(a,b){ return a.length===b.length && a.every(function(x,i){return x===b[i];}); }
+
+function update(){
+  var inp = readAll(), out = $('result');
+  if (!inp.ok){ out.innerHTML = heroHtml('warn','입력 확인','추가 확인이 필요해요.','숫자가 아닌 값이 있어요. 빨간 칸을 고쳐 주세요.'); return; }
+  if (inp.gMe===null && inp.gSp===null){ out.innerHTML = heroHtml('neutral','결과','숫자를 넣어 보세요.','부부의 총급여를 넣으면 결과가 바로 바뀌어요.'); return; }
+  if (inp.gMe===null || inp.gSp===null){ out.innerHTML = heroHtml('warn','결과','추가 확인이 필요해요.','두 사람의 총급여를 모두 넣어 주세요. 소득이 없으면 0을 넣어 주세요.'); return; }
+
+  var mode = state.mode;
+  var res = T.compareAll({mode:mode, me:inp.me, sp:inp.sp, kids:inp.kids});
+  var n = inp.kids.length;
+  var simpleish = mode==='simple' || inp.detailMissing.length>0;
+  var threshold = simpleish ? 50000 : 10000;
+  var notes = [];
+
+  // 현재 배분
+  var cur = inp.kids.map(function(k){ return k.cur==='u'?null:+k.cur; });
+  var curKnown = cur.every(function(c){return c!==null;});
+  var curIdx = curKnown ? res.assigns.findIndex(function(a){return sameAssign(a,cur);}) : -1;
+
+  // ---- Q1: 이미 낸 비용 기준 ----
+  var rank = res.pastRank, best = rank[0];
+  var cmp = (curIdx>=0 && curIdx!==best.i) ? {s:res.past[curIdx], i:curIdx, isCur:true} : (rank[1] ? {s:rank[1].s, i:rank[1].i, isCur:false} : null);
+  var diff = cmp ? cmp.s.total - best.s.total : 0;
+  var bestName = scName(best.s.assign,n), cmpName = cmp ? scName(cmp.s.assign,n) : '';
+  var tag = simpleish ? '간편 추정 · 이미 낸 교육비 기준' : '과세표준 기준 · 이미 낸 교육비 기준';
+  var hero;
+  if (inp.gMe===0 && inp.gSp===0) {
+    hero = heroHtml('warn',tag,'추가 확인이 필요해요.','두 사람 모두 총급여가 0원이면 근로소득 연말정산 비교 대상이 아니에요.');
+  } else if (!cmp || Math.abs(diff) < 1) {
+    hero = heroHtml('neutral',tag,'이번 계산 범위에서는 동일해요.','기본공제·교육비만 놓고 보면 어느 쪽이든 소득세가 같아요. 의료비·카드 공제 등 다른 항목으로 홈택스에서 비교해 보세요.');
+  } else if (diff < threshold) {
+    hero = heroHtml('warn',tag,'추가 확인이 필요해요.',
+      '‘'+bestName+'’ 쪽이 소득세 약 <b>'+fmt(diff)+'</b> 적게 나오지만 차이가 작아요. '+(simpleish?'간편 추정은 실제 세율 구간과 다를 수 있어서 ':'')+'홈택스 미리보기로 두 경우를 꼭 비교해 주세요.', diff);
+  } else {
+    var lead = (curIdx>=0 && curIdx===best.i) ? '지금 배분(‘'+bestName+'’)이 가장 유리할 것으로 예상돼요.' : '현재 입력 조건에서는 ‘'+bestName+'’ 쪽이 유리할 것으로 예상돼요.';
+    var vs = (curIdx>=0 && curIdx===best.i) ? '다음으로 나은 ‘'+cmpName+'’' : (cmp.isCur ? '지금 배분 ‘'+cmpName+'’' : '‘'+cmpName+'’');
+    hero = '<div class="hero"><div class="tag">'+tag+'</div><div class="big">'+lead+'</div>'+
+      '<div class="diff">'+vs+'보다 소득세 약 <b>'+fmt(diff)+'</b> 차이</div>'+
+      '<div class="sub">지방소득세 포함 시 약 '+fmt(diff*1.1)+' · 환급액이 아니라 내야 할 세금이 줄어드는 금액이에요.'+(simpleish?' (간편 추정)':'')+'</div></div>';
+  }
+
+  // ---- Q2: 앞으로 낼 학원비 ----
+  var anyFuture = inp.kids.some(function(k){return k.future>0;});
+  var q2 = '';
+  if (anyFuture){
+    var fb = res.futRank[0].s;
+    var addGain = best.s.total - fb.total;
+    var lines = inp.kids.map(function(k,i){
+      if (!k.future) return '<li>'+k.label+': 예정 금액 없음</li>';
+      var P = fb.assign[i], who = P===0?'나':'배우자';
+      var row = fb.kids[i], pastRow = res.past[res.futRank[0].i].kids[i];
+      var addRec = row.recognized - pastRow.recognized;
+      var why = addRec<=0 ? '이미 한도 300만원을 다 써서 추가로 인정되는 금액이 없어요.' :
+        '기본공제자 본인이 낸 교육비만 인정돼서, '+(who==='나'?'내가':'배우자가')+' 결제해야 '+fmtMan(addRec)+'이 추가로 인정돼요.'+(row.overLimit>0?' (300만원 초과분 '+fmtMan(row.overLimit)+'은 인정 안 돼요)':'');
+      return '<li><b>'+k.label+' → '+who+' 결제 추천</b>: '+why+'</li>';
+    }).join('');
+    var lost = fb.parents.some(function(p){ return p.tf.lostCredit>0 && p.eduRecognized>0; });
+    var changed = !sameAssign(fb.assign, best.s.assign);
+    q2 = '<section class="card"><h2>💳 앞으로 낼 학원비, 누가 결제할까?</h2>'+
+      '<div class="small">예정 교육비까지 넣으면 ‘'+scName(fb.assign,n)+'’ 배분이 가장 유리해요'+(changed?' (이미 낸 비용만 볼 때와 달라요)':'')+'.</div>'+
+      '<ul class="tight small">'+lines+'</ul>'+
+      '<div class="note '+(addGain>0?'ok':'warn')+'">예정 교육비로 추가로 줄어드는 소득세: 약 <b>'+fmt(Math.max(0,addGain))+'</b> (지방소득세 포함 약 '+fmt(Math.max(0,addGain)*1.1)+')'+
+      (addGain<=0?'<br>한도를 이미 채웠거나 깎을 소득세가 남지 않아서 추가 효과가 없어요.':'')+'</div>'+
+      (lost?'<div class="note warn">공제할 소득세가 부족해 쓰지 못하는 세액공제가 있어요. 더 낸다고 세금이 더 줄지 않아요.</div>':'')+
+      '<div class="note stop">기본공제를 받지 않는 부모가 결제하면 그 금액은 교육비 공제로 <b>인정되지 않아요</b>. 이미 결제한 비용을 다른 부모가 낸 것으로 바꿔 신고하면 안 돼요.</div>'+
+      '</section>';
+  }
+
+  // ---- 시나리오 표 ----
+  var list = res.pastRank.map(function(x){ return scCard(x.s, n, x.i===best.i, x.i===curIdx, res.fut[x.i], anyFuture); }).join('');
+  var scSec = '<section class="card"><h2>📊 시나리오별 비교 <span class="small">(이미 낸 교육비 기준)</span></h2>'+
+    '<div class="small">세금 감소 = 아이를 반영하지 않았을 때보다 줄어드는 소득세예요. 부부 소득세 = 추정 결정세액 합계예요.</div>'+list+'</section>';
+
+  // ---- 경고/메모 ----
+  if (inp.detailMissing.length) notes.push(['warn', (inp.detailMissing.length===2?'두 사람':'과세표준을 비운 사람')+'은 간편 추정으로 계산했어요. 정보가 부족하면 홈택스에서 두 시나리오를 직접 비교해야 해요.']);
+  [res.bMe, res.bSp].forEach(function(b,idx){ b.notes.forEach(function(t){ notes.push(['warn',(idx?'배우자':'나')+': '+t]); }); });
+  var cross = res.past.some(function(s){ return s.parents.some(function(p){ return p.kids>0 && p.tb.marginalCross; }); });
+  if (cross) notes.push(['warn','어떤 시나리오에서 자녀 기본공제 150만원이 세율 구간 경계를 넘어요. 한 세율을 곱하지 않고 누진세액을 다시 계산했지만, '+(simpleish?'간편 추정에선 실제 구간이 다를 수 있어요.':'과세표준이 조금만 달라져도 결과가 바뀔 수 있어요.')]);
+  var zero = res.past.some(function(s){ return s.parents.some(function(p){ return p.eduRecognized>0 && p.tb.decided<=0; }); });
+  if (zero) notes.push(['warn','어떤 시나리오에서는 교육비를 빼기 전에 이미 소득세가 0원이에요. 이때 교육비 공제는 추가 혜택이 없어요. (결정세액 0원과 환급액 0원은 달라요)']);
+  if ((inp.gMe>0 && inp.gMe<=5e6) || (inp.gSp>0 && inp.gSp<=5e6) ) notes.push(['warn','한 사람의 총급여가 500만원 이하예요. 맞벌이 비교 대신 그 사람을 배우자 기본공제로 넣는 경우도 확인해 보세요(이 계산기 범위 밖).']);
+  if (inp.gMe===0 || inp.gSp===0) notes.push(['warn','총급여가 0원인 사람은 근로소득 교육비 세액공제를 받을 수 없어요.']);
+  var big = inp.gMe>1e9 || inp.gSp>1e9 || inp.kids.some(function(k){return k.paidMe>1e8||k.paidSp>1e8||k.future>1e8;});
+  if (big) notes.unshift(['stop','입력한 금액이 아주 커요. 급여·교육비 칸의 단위는 <b>만원</b>이에요(예: 300만원 → 300).']);
+  var unrec = res.past[best.i].kids.reduce(function(a,k){return a+k.unrecognized;},0);
+  if (unrec>0) notes.push(['stop','유리한 배분에서도 기본공제자가 아닌 부모가 낸 교육비 <b>'+fmtMan(unrec)+'</b>은 공제로 인정되지 않아요.']);
+  var refund = refundHtml(inp, res.past[best.i]);
+  var noteHtml = notes.length ? '<section class="card"><h2>⚠️ 함께 확인할 점</h2>'+notes.map(function(m){return '<div class="note '+m[0]+'">'+m[1]+'</div>';}).join('')+'</section>' : '';
+
+  out.innerHTML = hero + q2 + scSec + refund + noteHtml;
+}
+
+function heroHtml(kind, tag, big, sub){
+  return '<div class="hero '+kind+'"><div class="tag">'+tag+'</div><div class="big">'+big+'</div><div class="sub">'+sub+'</div></div>';
+}
+
+function scCard(s, n, isBest, isCur, f, anyFuture){
+  var me=s.parents[0], sp=s.parents[1];
+  var rows = '<table class="mini"><thead><tr><th></th><th>나</th><th>배우자</th></tr></thead><tbody>'+
+    '<tr><td>기본공제로 줄어드는 세금</td><td>'+fmt(me.basicEffect)+'</td><td>'+fmt(sp.basicEffect)+'</td></tr>'+
+    '<tr><td>교육비 세액공제로 줄어드는 세금</td><td>'+fmt(me.eduEffect)+'</td><td>'+fmt(sp.eduEffect)+'</td></tr>'+
+    '<tr><td>합계 효과</td><td>'+fmt(me.basicEffect+me.eduEffect)+'</td><td>'+fmt(sp.basicEffect+sp.eduEffect)+'</td></tr>'+
+    '<tr><td>추정 소득세(결정세액)</td><td>'+fmt(me.decided)+'</td><td>'+fmt(sp.decided)+'</td></tr>'+
+    '</tbody></table>';
+  var kl = s.kids.map(function(k){
+    return '<div class="kidline"><b>'+k.label+' → '+(k.claimant===0?'나':'배우자')+'</b> · 인정 '+fmtMan(k.recognized)+' · 남은 한도 '+fmtMan(k.remaining)+
+      (k.overLimit>0?' · 한도 초과 '+fmtMan(k.overLimit):'')+
+      (k.unrecognized>0?' · <span style="color:var(--red)">인정 못 받는 교육비 '+fmtMan(k.unrecognized)+'</span>':'')+'</div>';
+  }).join('');
+  var lost = s.parents.reduce(function(a,p){return a+p.tf.lostCredit;},0);
+  return '<div class="sc'+(isBest?' best':'')+'"><div class="top"><div class="name">'+scName(s.assign,n)+
+    (isBest?'<span class="pill">유리</span>':'')+(isCur?'<span class="pill gray">지금</span>':'')+'</div>'+
+    '<div class="tot">세금 감소 '+fmt(s.reduction)+'</div></div>'+
+    '<div class="small">부부 소득세 합계 '+fmt(s.total)+' · 지방소득세 포함 '+fmt(s.total*1.1)+'</div>'+
+    rows + kl +
+    (lost>0?'<div class="kidline" style="color:#8A6D00">공제할 세금이 부족해 못 쓰는 세액공제 '+fmt(lost)+'</div>':'')+
+    (anyFuture?'<div class="kidline">예정 교육비를 기본공제자가 결제하면 부부 소득세 '+fmt(f.total)+' (추가 감소 '+fmt(s.total-f.total)+')</div>':'')+
+    '</div>';
+}
+
+function refundHtml(inp, s){
+  if (state.mode!=='detail') return '';
+  var pm=inp.paid.me, ps=inp.paid.sp;
+  if (pm===null && ps===null) return '<section class="card"><h2>💰 환급은요?</h2><div class="small">미리 낸 세금(기납부세액)을 넣지 않아 환급액은 계산하지 않았어요. 위 숫자는 모두 ‘내야 할 세금이 줄어드는 금액’이에요.</div></section>';
+  if (inp.me.decidedTax===null && pm!==null || inp.sp.decidedTax===null && ps!==null) {}
+  var parts=[];
+  [['나',pm,s.parents[0]],['배우자',ps,s.parents[1]]].forEach(function(t){
+    if (t[1]===null) return;
+    var d = t[1]-t[2].decided;
+    parts.push('<li>'+t[0]+': 기납부 '+fmt(t[1])+' − 추정 결정세액 '+fmt(t[2].decided)+' = <b>'+(d>=0?'환급 약 '+fmt(d):'추가납부 약 '+fmt(-d))+'</b> (소득세만, 지방소득세 별도)</li>');
+  });
+  return '<section class="card"><h2>💰 참고: 유리한 배분일 때 환급·추가납부</h2><ul class="tight small">'+parts.join('')+'</ul><div class="small">추정 결정세액과 입력한 기납부세액으로 계산한 참고값이에요. 실제 환급액은 회사 연말정산 결과로 확정돼요.</div></section>';
+}
+
+// ---- 이벤트 ----
+function setMode(m){
+  state.mode=m; $('tabA').setAttribute('aria-pressed',String(m==='simple')); $('tabB').setAttribute('aria-pressed',String(m==='detail'));
+  $('detailCard').classList.toggle('hidden', m!=='detail'); $('simpleExtra').classList.toggle('hidden', m!=='simple'); update();
+}
+$('tabA').addEventListener('click',function(){setMode('simple');});
+$('tabB').addEventListener('click',function(){setMode('detail');});
+document.querySelectorAll('#kidCount button').forEach(function(b){ b.addEventListener('click',function(){
+  state.n=+b.getAttribute('data-n');
+  document.querySelectorAll('#kidCount button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+  renderKids(); }); });
+document.addEventListener('input', function(e){ if (e.target.matches('input,select')) update(); });
+document.addEventListener('change', function(e){ if (e.target.matches('select,input[type=checkbox]')) update(); });
+
+$('btnExample').addEventListener('click', function(){
+  // 가상 사례 (실제 가족 정보 아님)
+  $('gMe').value='6800'; $('gSp').value='4600';
+  document.querySelector('#kidCount button[data-n="2"]').click();
+  $('k0_by').value='2019'; $('k0_st').value='e1'; setCur(0,'0'); $('k0_pm').value='90'; $('k0_ps').value='150'; $('k0_fu').value='0';
+  $('k1_by').value='2022'; $('k1_st').value='pre'; setCur(1,'0'); $('k1_pm').value='210'; $('k1_ps').value='0'; $('k1_fu').value='60';
+  update();
+});
+$('btnReset').addEventListener('click', function(){
+  document.querySelectorAll('input[inputmode]').forEach(function(i){i.value='';});
+  for (var i=0;i<state.n;i++) setCur(i,'u');
+  update();
+});
+
+$('detailMe').innerHTML = detailBlock('dMe','나');
+$('detailSp').innerHTML = detailBlock('dSp','배우자');
+renderKids();
+setMode('simple');
+})();
+</script>
+</body>
+</html>
